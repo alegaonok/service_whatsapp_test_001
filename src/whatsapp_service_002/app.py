@@ -61,57 +61,18 @@ def webhook():
     changes = entry[0].changes
     change = changes[0]
     value = change.value
+    messages = value.messages
+    statuses = value.statuses
 
-    event_found = False
+    if messages is not None:
+        print("Llego un mensaje.")
 
-
-    if value.statuses is not None:
-        statuses = value.statuses
-        print("Evento de estado recibido:", len(statuses))
-        event_found = True
-
-    if value.messages is not None:
-        messages = value.messages
-        print("messages presente")
-        event_found = True
-
-        for message_item in messages:
-            sender = message_item.value_from
-            message_type = message_item.type
-
-            if message_type == "text":
-                body = message_item.text.body
-
-                print(f"""
-                    Remitente: {sender},
-                    Mensaje: {body}
-                """)
-
-            else:
-                print("Tipo de mensaje no soportado", message_type)
+    if statuses is not None:
+        print("Llego un estado.")
 
 
-    return {
-        "message": "Datos Recibidos.",
-        "data": data
-    }, 200
+    return {"message":"Datos Recibidos."},200
     
-    # print(f"Contenido de messages es : {messages}")
-    # print(type(messages))
-
-    """
-    messages_item = messages[0]
-    print(f"El conetido de messages_item es : {messages_item}")
-    print(type(messages_item))
-
-    remitente = messages_item["from"]
-    texto = messages_item["text"]
-    print(f
-        Remitente es: {remitente}
-        texto es: {texto["body"]}
-    )
-    """
-
 
 @app.route("/webhook", methods=["GET"])
 def verify_webhook():

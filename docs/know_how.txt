@@ -53,3 +53,27 @@ https://strand-phoenix-ruling-specialty.trycloudflare.com/webhook
 
 configurar META
 registrar url publica de META
+
+Produccion
+preparar proyecto para Produccion
+uv add gunicorn
+
+Dockerfile ==>> creacion
+
+construir la primera imagen de Dockerfile
+docker build -t whatsapp-service-002:local .
+
+ejecutar el contenedor
+
+docker run --rm -p 10000:10000 --env-file .env whatsapp-service-002:local
+
+
+commands git
+git branch --show-current
+
+agregar pytest
+uv run pytest --version
+
+agregados Pydantic y sus schemas
+
+Integrar Pydantic a Flask

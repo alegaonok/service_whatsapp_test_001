@@ -18,32 +18,15 @@ def test_webhook_receive_text_message():
                                     "text": {
 
                                         "body": "Hola"
-}
-
-
-}
-
-
-
-]
-
-
-
-}
-
-
-
-}
-
-
-]
-
-}
-
-] 
-
-
-}
+                                            }
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
 
     response = client.post(
         "/webhook",
@@ -66,6 +49,7 @@ def test_webhook_invalid_json():
     assert response.json == {
         "error": "El cuerpo de la peticion debe ser un objeto JSON"
     }
+
 
 def test_webhook_not_json():
     client = app.test_client()
